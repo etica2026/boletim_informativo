@@ -1,0 +1,495 @@
+<div class="boletim-container">
+  <h2>Consulte os conteúdos os boletins informativos mensais<br>relacionados à ética pública</h2>
+
+  <div class="search-box">
+    <span>⌕</span>
+    <input type="text" id="searchInput" placeholder="Busque por edição, mês, tema, assuntos, valores ou link...">
+  </div>
+
+  <div class="filters">
+    <div>
+      <label for="mesFilter">Mês</label>
+      <select id="mesFilter">
+        <option value="">Todos</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="edicaoFilter">Edição</label>
+      <select id="edicaoFilter">
+        <option value="">Todos</option>
+      </select>
+    </div>
+  </div>
+
+  <table class="boletim-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Edição</th>
+        <th>Mês</th>
+        <th>Tema principal</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <div class="pagination">
+    <div class="items-per-page">
+      <span>Exibir</span>
+      <select id="itemsPerPage">
+        <option value="25">25</option>
+        <option value="10">10</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+
+    <div id="pageInfo">1 - 6 de 6 itens</div>
+
+    <div class="page-controls">
+      <span>Página</span>
+      <input type="number" id="pageInput" min="1" value="1">
+      <button id="prevPage">‹</button>
+      <button id="nextPage">›</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .boletim-container {
+    max-width: 834px;
+    margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+  }
+
+  .boletim-container h2 {
+    text-align: center;
+    color: #003b7a;
+    font-size: 24px;
+    line-height: 1.15;
+    margin: 12px 0 18px;
+    font-weight: 700;
+  }
+
+  .search-box {
+    width: 75%;
+    margin: 0 auto 24px;
+    border: 1.5px solid #003b7a;
+    border-radius: 22px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    box-sizing: border-box;
+  }
+
+  .search-box span {
+    color: #8a8a8a;
+    font-size: 18px;
+    margin-right: 8px;
+  }
+
+  .search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .filters label {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .filters select,
+  .items-per-page select,
+  .page-controls input {
+    width: 100%;
+    height: 33px;
+    border: 1px solid #d2d6dc;
+    border-radius: 4px;
+    background: #fff;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .boletim-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .boletim-table thead {
+    background: #f1f1f1;
+  }
+
+  .boletim-table th {
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid #cfcfcf;
+  }
+
+  .boletim-table td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #cfcfcf;
+    vertical-align: top;
+  }
+
+  .toggle-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: #003b7a;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .toggle-btn.open {
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 59, 122, 0.25);
+  }
+
+  .details-row td {
+    background: #fafafa;
+    padding: 12px 6px 20px;
+    border-bottom: none;
+  }
+
+  .details-content {
+    padding-left: 0;
+    font-size: 12px;
+    color: #4b4b4b;
+  }
+
+  .details-content strong {
+    display: block;
+    color: #333;
+    margin-bottom: 3px;
+  }
+
+  .details-content p {
+    margin: 0 0 10px;
+  }
+
+  .access-btn {
+    display: inline-block;
+    background: #003b7a;
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 18px;
+    padding: 10px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .pagination {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-top: 16px;
+    padding: 16px 0;
+    border-top: 1px solid #eee;
+    font-size: 11px;
+  }
+
+  .items-per-page {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .items-per-page span,
+  .page-controls span {
+    font-weight: 700;
+  }
+
+  .items-per-page select {
+    width: 65px;
+    background: #f1f1f1;
+    border: none;
+  }
+
+  .page-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .page-controls input {
+    width: 66px;
+    background: #f1f1f1;
+    border: none;
+  }
+
+  .page-controls button {
+    border: none;
+    background: transparent;
+    color: #003b7a;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 0 8px;
+  }
+
+  @media (max-width: 700px) {
+    .search-box {
+      width: 100%;
+    }
+
+    .filters,
+    .pagination {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .page-controls {
+      justify-content: flex-start;
+    }
+
+    .boletim-table th:nth-child(4),
+    .boletim-table td:nth-child(4) {
+      min-width: 260px;
+    }
+  }
+</style>
+
+<script>
+  const csvUrl = "https://www.gov.br/inpi/pt-br/governanca/gestao-da-integridade/etica/planilhas/tabela-boletim-informativo-para-pagina.csv";
+
+  let boletins = [];
+  let filteredData = [];
+  let currentPage = 1;
+  let itemsPerPage = 25;
+  let openedIndex = 0;
+
+  const tableBody = document.getElementById("tableBody");
+  const searchInput = document.getElementById("searchInput");
+  const mesFilter = document.getElementById("mesFilter");
+  const edicaoFilter = document.getElementById("edicaoFilter");
+  const itemsPerPageSelect = document.getElementById("itemsPerPage");
+  const pageInfo = document.getElementById("pageInfo");
+  const pageInput = document.getElementById("pageInput");
+  const prevPage = document.getElementById("prevPage");
+  const nextPage = document.getElementById("nextPage");
+
+  fetch(csvUrl)
+    .then(response => response.text())
+    .then(csv => {
+      boletins = parseCSV(csv);
+      filteredData = [...boletins];
+      populateFilters();
+      renderTable();
+    })
+    .catch(error => {
+      tableBody.innerHTML = `<tr><td colspan="4">Não foi possível carregar os dados.</td></tr>`;
+      console.error(error);
+    });
+
+  function parseCSV(csv) {
+    const lines = csv.trim().split(/\r?\n/);
+    const headers = splitCSVLine(lines.shift()).map(h => h.trim());
+
+    return lines.map(line => {
+      const values = splitCSVLine(line);
+      const item = {};
+
+      headers.forEach((header, index) => {
+        item[header] = values[index] ? values[index].trim() : "";
+      });
+
+      return item;
+    });
+  }
+
+  function splitCSVLine(line) {
+    const result = [];
+    let current = "";
+    let insideQuotes = false;
+
+    for (let i = 0; i < line.length; i++) {
+      const char = line[i];
+
+      if (char === '"') {
+        insideQuotes = !insideQuotes;
+      } else if (char === "," && !insideQuotes) {
+        result.push(current);
+        current = "";
+      } else {
+        current += char;
+      }
+    }
+
+    result.push(current);
+    return result;
+  }
+
+  function getValue(item, possibleNames) {
+    const key = Object.keys(item).find(k =>
+      possibleNames.some(name => normalize(k) === normalize(name))
+    );
+
+    return key ? item[key] : "";
+  }
+
+  function normalize(text) {
+    return String(text || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function populateFilters() {
+    const meses = [...new Set(boletins.map(item => getValue(item, ["Mês", "Mes"])).filter(Boolean))];
+    const edicoes = [...new Set(boletins.map(item => getValue(item, ["Edição", "Edicao"])).filter(Boolean))];
+
+    meses.forEach(mes => {
+      mesFilter.innerHTML += `<option value="${mes}">${mes}</option>`;
+    });
+
+    edicoes.forEach(edicao => {
+      edicaoFilter.innerHTML += `<option value="${edicao}">${edicao}</option>`;
+    });
+  }
+
+  function applyFilters() {
+    const searchTerm = normalize(searchInput.value);
+    const selectedMes = mesFilter.value;
+    const selectedEdicao = edicaoFilter.value;
+
+    filteredData = boletins.filter(item => {
+      const fullText = normalize(Object.values(item).join(" "));
+      const mes = getValue(item, ["Mês", "Mes"]);
+      const edicao = getValue(item, ["Edição", "Edicao"]);
+
+      return (
+        fullText.includes(searchTerm) &&
+        (!selectedMes || mes === selectedMes) &&
+        (!selectedEdicao || edicao === selectedEdicao)
+      );
+    });
+
+    currentPage = 1;
+    openedIndex = 0;
+    renderTable();
+  }
+
+  function renderTable() {
+    tableBody.innerHTML = "";
+
+    const totalItems = filteredData.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+    currentPage = Math.min(currentPage, totalPages);
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const pageData = filteredData.slice(start, end);
+
+    pageData.forEach((item, index) => {
+      const realIndex = start + index;
+
+      const edicao = getValue(item, ["Edição", "Edicao"]);
+      const mes = getValue(item, ["Mês", "Mes"]);
+      const tema = getValue(item, ["Tema principal", "Tema"]);
+      const assuntos = getValue(item, ["Principais assuntos", "Assuntos"]);
+      const valores = getValue(item, ["Valores éticos", "Valores eticos", "Valores"]);
+      const link = getValue(item, ["Link", "URL"]);
+
+      const isOpen = realIndex === openedIndex;
+
+      tableBody.innerHTML += `
+        <tr>
+          <td>
+            <button class="toggle-btn ${isOpen ? "open" : ""}" onclick="toggleDetails(${realIndex})">
+              ${isOpen ? "⌃" : "⌄"}
+            </button>
+          </td>
+          <td>${edicao}</td>
+          <td>${mes}</td>
+          <td>${tema}</td>
+        </tr>
+      `;
+
+      if (isOpen) {
+        tableBody.innerHTML += `
+          <tr class="details-row">
+            <td colspan="4">
+              <div class="details-content">
+                <strong>Principais assuntos</strong>
+                <p>${assuntos}</p>
+
+                <strong>Valores éticos</strong>
+                <p>${valores}</p>
+
+                ${link ? `<a href="${link}" target="_blank" class="access-btn">Acessar</a>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+    });
+
+    const showingStart = totalItems === 0 ? 0 : start + 1;
+    const showingEnd = Math.min(end, totalItems);
+
+    pageInfo.textContent = `${showingStart} - ${showingEnd} de ${totalItems} itens`;
+    pageInput.value = currentPage;
+    pageInput.max = totalPages;
+  }
+
+  function toggleDetails(index) {
+    openedIndex = openedIndex === index ? -1 : index;
+    renderTable();
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  mesFilter.addEventListener("change", applyFilters);
+  edicaoFilter.addEventListener("change", applyFilters);
+
+  itemsPerPageSelect.addEventListener("change", () => {
+    itemsPerPage = Number(itemsPerPageSelect.value);
+    currentPage = 1;
+    renderTable();
+  });
+
+  prevPage.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderTable();
+    }
+  });
+
+  nextPage.addEventListener("click", () => {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderTable();
+    }
+  });
+
+  pageInput.addEventListener("change", () => {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    const selectedPage = Number(pageInput.value);
+
+    if (selectedPage >= 1 && selectedPage <= totalPages) {
+      currentPage = selectedPage;
+      renderTable();
+    }
+  });
+</script>
